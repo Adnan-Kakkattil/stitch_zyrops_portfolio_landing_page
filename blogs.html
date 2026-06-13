@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ZyrOps blogs on product engineering, SaaS operations, AI workflows, mobile delivery, and backend systems." />
+  <title>Blogs | ZyrOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas><div class="ambient-grid" aria-hidden="true"></div>
+  <div class="wave-layer" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none"><defs><linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6c2bd9" stop-opacity="0"/><stop offset="18%" stop-color="#6c2bd9" stop-opacity=".62"/><stop offset="50%" stop-color="#a855f7" stop-opacity=".95"/><stop offset="82%" stop-color="#6c2bd9" stop-opacity=".62"/><stop offset="100%" stop-color="#6c2bd9" stop-opacity="0"/></linearGradient></defs><path d="M-120 514 C 90 492 205 505 348 528 C 515 556 610 604 786 548 C 1015 474 1185 406 1468 462 C 1570 482 1666 512 1740 486" stroke-width="2.1"/><path d="M-120 555 C 112 536 266 574 448 572 C 626 570 732 500 905 493 C 1128 483 1257 580 1460 586 C 1598 590 1685 548 1740 520" stroke-width="1.45" opacity=".68"/><path d="M-120 474 C 114 542 282 492 486 456 C 674 423 835 456 1012 505 C 1190 554 1345 524 1488 446 C 1605 382 1690 392 1740 420" stroke-width="1.25" opacity=".58"/><path d="M-120 620 C 96 600 258 628 438 674 C 604 716 752 652 930 604 C 1108 556 1242 586 1390 642 C 1544 700 1660 654 1740 594" stroke-width="1.1" opacity=".48"/></svg></div>
+  <div class="page-shell">
+    <nav class="nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27 9v14l-11 6.5L5 23V9L16 2.5Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8.2 22.2 12v8L16 23.8 9.8 20v-8L16 8.2Z" fill="none" stroke="currentColor" stroke-width="1.7" opacity=".66"/></svg><span>ZyrOps</span></a><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button><div class="nav-links" id="nav-links"><a class="nav-link" href="index.html#services">Services</a><a class="nav-link" href="products.html">Products</a><a class="nav-link" href="careers.html">Careers</a><a class="nav-link active" href="blogs.html">Blogs</a><a class="nav-link" href="index.html#faq">Support</a><a class="btn btn-primary" href="/contact">Get Started</a></div></div></nav>
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal"><span class="eyebrow">Field Notes</span><h1>Practical writing for product operators</h1><p class="hero-lede">Notes from ZyrOps on SaaS delivery, AI workflows, HR and CRM systems, mobile releases, backend architecture, and the discipline of shipping production software.</p><div class="hero-actions"><a class="btn btn-primary" href="#articles">Read Articles</a><a class="btn btn-secondary" href="/contact">Suggest a Topic</a></div></div>
+          <div class="preview-panel reveal"><div class="mini-terminal"><div class="terminal-row"><strong>topic.saas</strong><span>ops</span></div><div class="terminal-row"><strong>topic.ai</strong><span>workflow</span></div><div class="terminal-row"><strong>topic.mobile</strong><span>release</span></div><div class="terminal-row"><strong>topic.backend</strong><span>scale</span></div></div><div class="meta"><span>Engineering</span><span>Product</span><span>AI</span></div></div>
+        </div>
+      </section>
+      <section class="section" id="articles">
+        <div class="container">
+          <div class="section-head"><div class="section-title"><span class="section-label">Latest</span><h2>Operational product thinking</h2><p>Use these as a starting library for zyrops.com. Each article is structured for product credibility and can later become a full CMS post.</p></div></div>
+          <div class="grid-3">
+            <article class="article-card reveal"><div class="article-top"><span class="pill">SaaS</span></div><h3>What makes an internal workflow worth productizing?</h3><p>A practical checklist for turning messy business operations into durable SaaS modules.</p><div class="meta"><span>6 min read</span><span>Product</span></div><a class="btn btn-secondary" href="mailto:hello@zyrops.com?subject=Blog%20topic%20discussion">Discuss topic</a></article>
+            <article class="article-card reveal"><div class="article-top"><span class="pill">AI</span></div><h3>AI workflows should close loops, not create more tabs</h3><p>How to design AI assistance that supports approvals, summaries, triage, and user action.</p><div class="meta"><span>5 min read</span><span>Automation</span></div><a class="btn btn-secondary" href="mailto:hello@zyrops.com?subject=Blog%20topic%20discussion">Discuss topic</a></article>
+            <article class="article-card reveal"><div class="article-top"><span class="pill">Mobile</span></div><h3>Release-ready mobile apps need backend parity first</h3><p>Why Flutter delivery fails when API contracts, permissions, and release evidence are treated late.</p><div class="meta"><span>7 min read</span><span>Flutter</span></div><a class="btn btn-secondary" href="mailto:hello@zyrops.com?subject=Blog%20topic%20discussion">Discuss topic</a></article>
+            <article class="article-card reveal"><div class="article-top"><span class="pill">HRMS</span></div><h3>Attendance systems are trust systems</h3><p>Reliable attendance requires timezone discipline, audit trails, approvals, and clear employee context.</p><div class="meta"><span>4 min read</span><span>ZyroHR</span></div><a class="btn btn-secondary" href="mailto:hello@zyrops.com?subject=Blog%20topic%20discussion">Discuss topic</a></article>
+            <article class="article-card reveal"><div class="article-top"><span class="pill">CRM</span></div><h3>CRM data is only useful when the next action is obvious</h3><p>Lead scoring, reminders, transcripts, and deal views should reduce hesitation for sales teams.</p><div class="meta"><span>5 min read</span><span>ZyroCRM</span></div><a class="btn btn-secondary" href="mailto:hello@zyrops.com?subject=Blog%20topic%20discussion">Discuss topic</a></article>
+            <article class="article-card reveal"><div class="article-top"><span class="pill">Backend</span></div><h3>Tenant-aware systems need boring foundations</h3><p>Identity, authorization, migrations, seed data, logging, and rollback are product features.</p><div class="meta"><span>8 min read</span><span>Architecture</span></div><a class="btn btn-secondary" href="mailto:hello@zyrops.com?subject=Blog%20topic%20discussion">Discuss topic</a></article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="grid-2">
+            <article class="card reveal"><span class="section-label">Series</span><h3>Building the ZyrOps fleet</h3><p>A future series covering how HRMS, CRM, POS, support, and tracking products share product architecture without becoming the same UI.</p></article>
+            <article class="card reveal"><span class="section-label">Newsletter</span><h3>Signals for operators</h3><p>Short practical updates on product engineering, AI workflows, and operational software decisions.</p><div class="meta"><span>Coming soon</span><span>No noise</span></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="section reveal"><div class="container"><div class="cta-panel"><h2>Want ZyrOps to write on your workflow?</h2><p>Send the operational problem. We can turn it into a useful product note or implementation discussion.</p><a class="btn" href="/contact">Send a Topic</a></div></div></section>
+    </main>
+    <div class="footer-wave" aria-hidden="true"><svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M-12 177C218 210 433 208 656 172c236-38 411-96 796-122" fill="none" stroke="currentColor" stroke-width="2" opacity=".75"/></svg></div>
+    <footer><div class="container"><div class="footer-main"><div class="footer-brand"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27 9v14l-11 6.5L5 23V9L16 2.5Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>ZyrOps</span></a><p>High-performance product engineering for serious operators.</p></div><div class="footer-col"><h5>Connect</h5><ul><li><a href="mailto:hello@zyrops.com">hello@zyrops.com</a></li><li><a href="tel:+919488766222">+91 9488766222</a></li></ul></div><div class="footer-col"><h5>HQ</h5><p>Kozhikode and Wayanad,<br>Kerala, India</p></div></div><div class="footer-bottom"><span>&copy; 2024 ZyrOps Infrastructure. All rights reserved.</span><div class="footer-legal"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms of Service</a></div></div></div></footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZyrOps | Kinetic Product Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#d2bcff",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#2c0051",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#ccc3d7",
+                    "surface-container-high": "#e9e6f4",
+                    "on-primary-fixed": "#25005a",
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#181445",
+                    "inverse-on-surface": "#f2effd",
+                    "outline": "#7b7486",
+                    "primary-container": "#6c2bd9",
+                    "surface-container-highest": "#e4e1ee",
+                    "error": "#ba1a1a",
+                    "warning-amber": "#F59E0B",
+                    "surface-container": "#efecfa",
+                    "error-red": "#EF4444",
+                    "surface-variant": "#e4e1ee",
+                    "primary-fixed": "#eaddff",
+                    "on-background": "#fcf8ff",
+                    "surface-subtle": "#F9FAFB",
+                    "on-tertiary-fixed-variant": "#444173",
+                    "inverse-surface": "#302f3a",
+                    "tertiary-container": "#565386",
+                    "surface-bright": "#fcf8ff",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary": "#3e3c6d",
+                    "surface-border": "rgba(108, 43, 217, 0.2)",
+                    "secondary-container": "#9c48ea",
+                    "on-primary-fixed-variant": "#5900c7",
+                    "surface": "#0a0a0c",
+                    "primary": "#6C2BD9",
+                    "on-tertiary-container": "#cecaff",
+                    "secondary": "#8127cf",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "on-surface": "#fcf8ff",
+                    "on-primary-container": "#dac7ff",
+                    "secondary-fixed": "#f0dbff",
+                    "surface-tint": "#7233df",
+                    "on-secondary": "#ffffff",
+                    "success-green": "#10B981",
+                    "on-surface-variant": "#a1a1aa",
+                    "inverse-primary": "#d2bcff",
+                    "tertiary-fixed": "#e3dfff",
+                    "background": "#050507",
+                    "tertiary-fixed-dim": "#c4c1fb",
+                    "surface-dim": "#0a0a0c",
+                    "surface-container-low": "#111114"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "code-snippet": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "code-snippet": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-border {
+            position: relative;
+            background: rgba(10, 10, 12, 0.7);
+            border: 1px solid rgba(108, 43, 217, 0.3);
+            box-shadow: 0 0 15px rgba(108, 43, 217, 0.1);
+            transition: all 0.3s ease;
+        }
+        .neon-border:hover {
+            border-color: #6C2BD9;
+            box-shadow: 0 0 25px rgba(108, 43, 217, 0.4);
+        }
+        .neon-line-reveal {
+            position: relative;
+            overflow: hidden;
+        }
+        .neon-line-reveal::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #6C2BD9;
+            box-shadow: 0 0 10px #6C2BD9;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .is-visible .neon-line-reveal::after {
+            transform: scaleX(1);
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .kinetic-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .glitch-text {
+            display: inline-block;
+            opacity: 0;
+        }
+
+        .parallax-img {
+            transition: transform 0.1s ease-out;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #6C2BD9;
+            box-shadow: 0 0 5px #6C2BD9;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<canvas id="bg-canvas"></canvas>
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-surface-border">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="ZyrOps Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJMADLli7Ng8-kHf9HXZuYP8iS4xKpYqBzmDkl35ozYVV-L45ZSVccGdCu3I9IUtOOfSSp4qjK5aG8vH4cdHIwB8Fu3-Ovt7q1UOlT1rraYiwvEOiPRjfmiPzJulZJpNzxfYzHSlKxRtNXtuma0HFxxfdKUfN7fKDTNSTVYrgYR8qEgQEhEhePyd6IsbblAHme1s7LR2wuBNiO7p8gppaHQzvUAyO1aHAz5wkgmwFjTp1R-EP_cw3VzxFPy6j-DKOs5fG8BQztUKs"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">ZyrOps</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="nav-link relative font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+<a class="nav-link relative font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#products">Products</a>
+<a class="nav-link relative font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#faq">Support</a>
+<a class="px-6 py-2 bg-primary text-on-primary font-bold rounded-lg transition-all hover:shadow-[0_0_20px_rgba(108,43,217,0.5)] active:opacity-80" href="/contact">Get Started</a>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center px-margin-desktop py-20 max-w-container-max mx-auto overflow-visible">
+<div class="z-10 max-w-4xl section-animate">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 text-primary-fixed-dim border border-primary/30 rounded-full mb-6">
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Zero to Operations</span>
+</div>
+<h1 class="font-display-lg text-display-lg leading-tight mb-8 glitch-trigger" id="hero-title">
+            Kinetic product engineering for serious operators
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl bg-surface-container-low/40 backdrop-blur-md p-6 rounded-xl border border-surface-border">
+            ZyrOps builds AI-powered SaaS tools, web platforms, backend systems, desktop applications, and Android/iOS mobile apps with serious engineering depth.
+        </p>
+<div class="flex flex-wrap gap-4">
+<a class="px-8 py-4 bg-primary text-on-primary font-bold rounded-xl flex items-center gap-2 transition-all hover:scale-105 shadow-lg shadow-primary/30 hover:shadow-primary/50" href="/contact">
+                Start a Build
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="px-8 py-4 border border-primary/50 text-primary font-bold rounded-xl transition-all hover:bg-primary/10 backdrop-blur-sm" href="#products">
+                View Products
+            </a>
+</div>
+</div>
+</section>
+<!-- Tech Stack Marquee -->
+<div class="bg-surface-dim/80 backdrop-blur-md py-12 border-y border-surface-border section-animate">
+<div class="marquee-container">
+<div class="marquee-content flex gap-12 items-center">
+<span class="font-label-caps text-headline-sm text-primary/40">RUST</span>
+<span class="font-label-caps text-headline-sm text-primary/40">GOLANG</span>
+<span class="font-label-caps text-headline-sm text-primary/40">PYTHON</span>
+<span class="font-label-caps text-headline-sm text-primary/40">AI AGENTS</span>
+<span class="font-label-caps text-headline-sm text-primary/40">REACT</span>
+<span class="font-label-caps text-headline-sm text-primary/40">NEXT.JS</span>
+<span class="font-label-caps text-headline-sm text-primary/40">ANGULAR</span>
+<span class="font-label-caps text-headline-sm text-primary/40">FLUTTER</span>
+<span class="font-label-caps text-headline-sm text-primary/40">LINUX</span>
+<span class="font-label-caps text-headline-sm text-primary/40">POSTGRES</span>
+<!-- Duplicate for seamless loop -->
+<span class="font-label-caps text-headline-sm text-primary/40">RUST</span>
+<span class="font-label-caps text-headline-sm text-primary/40">GOLANG</span>
+<span class="font-label-caps text-headline-sm text-primary/40">PYTHON</span>
+<span class="font-label-caps text-headline-sm text-primary/40">AI AGENTS</span>
+<span class="font-label-caps text-headline-sm text-primary/40">REACT</span>
+<span class="font-label-caps text-headline-sm text-primary/40">NEXT.JS</span>
+<span class="font-label-caps text-headline-sm text-primary/40">ANGULAR</span>
+<span class="font-label-caps text-headline-sm text-primary/40">FLUTTER</span>
+<span class="font-label-caps text-headline-sm text-primary/40">LINUX</span>
+<span class="font-label-caps text-headline-sm text-primary/40">POSTGRES</span>
+</div>
+</div>
+</div>
+<!-- Services Section -->
+<section class="relative px-margin-desktop py-32 max-w-container-max mx-auto section-animate overflow-hidden" id="services">
+<div class="kinetic-bg" id="threejs-container-services"></div>
+<div class="mb-16 relative z-10">
+<span class="text-primary font-label-caps tracking-widest uppercase block mb-2">Capabilities</span>
+<h2 class="font-display-lg text-headline-md text-on-surface glitch-trigger">Services We Provide</h2>
+<div class="w-32 h-1 bg-primary mt-4 neon-line-reveal"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+<!-- SaaS Systems -->
+<div class="neon-border p-8 rounded-xl group stagger-card">
+<div class="w-12 h-12 bg-primary/20 border border-primary/50 rounded-lg flex items-center justify-center text-primary mb-6 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<span class="font-code-snippet text-primary/50 text-sm mb-2 block">01</span>
+<h3 class="font-headline-sm text-headline-sm mb-4 text-on-surface">Custom SaaS Systems</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Tenant-aware portals, AI workflows, billing-ready modules, admin surfaces, and analytics.</p>
+<div class="font-label-caps text-primary group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
+                        Agentic product teams <span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+<!-- Programming -->
+<div class="neon-border p-8 rounded-xl group stagger-card">
+<div class="w-12 h-12 bg-primary/20 border border-primary/50 rounded-lg flex items-center justify-center text-primary mb-6 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<span class="font-code-snippet text-primary/50 text-sm mb-2 block">02</span>
+<h3 class="font-headline-sm text-headline-sm mb-4 text-on-surface">Programming &amp; Backend</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Production systems in Rust, GoLang, Python, Django, Flask, APIs, and data-backed services.</p>
+<div class="font-label-caps text-primary group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
+                        Rust // Go // Python <span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+<!-- Mobile -->
+<div class="neon-border p-8 rounded-xl group stagger-card">
+<div class="w-12 h-12 bg-primary/20 border border-primary/50 rounded-lg flex items-center justify-center text-primary mb-6 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<span class="font-code-snippet text-primary/50 text-sm mb-2 block">03</span>
+<h3 class="font-headline-sm text-headline-sm mb-4 text-on-surface">Mobile App Delivery</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Flutter, Android, and iOS applications with API parity, release builds, and store readiness.</p>
+<div class="font-label-caps text-primary group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
+                        Android // iOS // Flutter <span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+<!-- Web -->
+<div class="neon-border p-8 rounded-xl group stagger-card">
+<div class="w-12 h-12 bg-primary/20 border border-primary/50 rounded-lg flex items-center justify-center text-primary mb-6 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+<span class="material-symbols-outlined">web</span>
+</div>
+<span class="font-code-snippet text-primary/50 text-sm mb-2 block">04</span>
+<h3 class="font-headline-sm text-headline-sm mb-4 text-on-surface">Web Frameworks</h3>
+<p class="font-body-md text-on-surface-variant mb-6">React, Next.js, Angular, modern frontend systems, dashboards, and customer portals.</p>
+<div class="font-label-caps text-primary group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
+                        React // Next // Angular <span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+<!-- Desktop -->
+<div class="neon-border p-8 rounded-xl group stagger-card">
+<div class="w-12 h-12 bg-primary/20 border border-primary/50 rounded-lg flex items-center justify-center text-primary mb-6 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+<span class="material-symbols-outlined">desktop_windows</span>
+</div>
+<span class="font-code-snippet text-primary/50 text-sm mb-2 block">05</span>
+<h3 class="font-headline-sm text-headline-sm mb-4 text-on-surface">Desktop Applications</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Desktop tools, operational utilities, local device workflows, and offline-ready business apps.</p>
+<div class="font-label-caps text-primary group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
+                        Desktop operations <span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+<!-- Hardware -->
+<div class="neon-border p-8 rounded-xl group stagger-card">
+<div class="w-12 h-12 bg-primary/20 border border-primary/50 rounded-lg flex items-center justify-center text-primary mb-6 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+<span class="material-symbols-outlined">settings_input_component</span>
+</div>
+<span class="font-code-snippet text-primary/50 text-sm mb-2 block">06</span>
+<h3 class="font-headline-sm text-headline-sm mb-4 text-on-surface">Hardware &amp; OS Layer</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Windows/Linux support, device fleets, peripheral integration, and field recovery.</p>
+<div class="font-label-caps text-primary group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
+                        Last-mile reliability <span class="material-symbols-outlined text-sm">trending_flat</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="relative py-32 section-animate overflow-hidden" id="products">
+<div class="kinetic-bg" id="threejs-container-products"></div>
+<div class="px-margin-desktop max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+<div class="max-w-2xl">
+<span class="text-primary font-label-caps tracking-widest uppercase block mb-2">Internal Fleet</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-6 glitch-trigger">Built by ZyrOps</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">We don't just build for others; we operate our own AI-powered ecosystem to refine our engineering processes.</p>
+</div>
+<a class="font-label-caps text-primary border-b border-primary/50 pb-1 hover:text-white transition-colors" href="/products">View All Fleet</a>
+</div>
+<div class="space-y-24">
+<!-- Product Card: ZyroHR -->
+<div class="flex flex-col lg:flex-row neon-border rounded-2xl overflow-hidden bg-surface/50 backdrop-blur-xl parallax-container">
+<div class="lg:w-1/2 p-12 flex flex-col justify-center">
+<span class="px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-bold w-fit mb-6 shadow-[0_0_10px_rgba(108,43,217,0.2)]">AI-POWERED HRMS</span>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">ZyroHR</h3>
+<p class="font-body-lg text-on-surface-variant mb-8">Human resource platform for attendance, payroll, approvals, and AI-assisted workforce decisions.</p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                                    Attendance intelligence
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                                    Payroll-ready approvals
+                                </li>
+</ul>
+<a class="px-6 py-3 bg-primary text-on-primary font-bold rounded-lg w-fit transition-all hover:shadow-[0_0_20px_rgba(108,43,217,0.5)] hover:scale-105" href="/products/zyrohr">Open ZyroHR</a>
+</div>
+<div class="lg:w-1/2 bg-surface-container-low relative min-h-[400px] overflow-hidden">
+<div class="absolute inset-0 m-12 rounded-xl overflow-hidden shadow-2xl border border-white/5">
+<img alt="ZyroHR Interface Preview" class="w-full h-full object-cover parallax-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD64hqrhDLOIhJtJFHh2vwtpBdpteVnXFEz7EEl2V0JsQwRyHY38A8drGyFYt01vvoiFQio_8tLWHPi-P-7vPthPUsrFBLuq-4BHxFZ9bnPr39KeDlDh3cxbPw8TtutBYLWlCcNzXOekC6PkE-AdNpO-4DZFWoYk8S8Pl7YjKFuxw3CBG87goKrZxHxAbXQgmQZKo6uR9QQ8t-cpNvNO91gs-36su_8CHInWV4S9aJeBEe-zSnLCXRNFTbNTxM4lYYpTj8BE9zHvrY"/>
+</div>
+</div>
+</div>
+<!-- Product Card: ZyroCRM -->
+<div class="flex flex-col lg:flex-row-reverse neon-border rounded-2xl overflow-hidden bg-surface/50 backdrop-blur-xl parallax-container">
+<div class="lg:w-1/2 p-12 flex flex-col justify-center">
+<span class="px-3 py-1 bg-secondary-container/20 text-secondary border border-secondary/30 rounded-full text-xs font-bold w-fit mb-6 shadow-[0_0_10px_rgba(156,72,234,0.2)]">AI-POWERED CRM</span>
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">ZyroCRM</h3>
+<p class="font-body-lg text-on-surface-variant mb-8">Customer relationship platform for leads, pipelines, follow-ups, and AI sales assistance.</p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+                                    Lead scoring automation
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+                                    Smart follow-up prompts
+                                </li>
+</ul>
+<a class="px-6 py-3 bg-secondary text-on-secondary font-bold rounded-lg w-fit transition-all hover:shadow-[0_0_20px_rgba(129,39,207,0.5)] hover:scale-105" href="/products/zyrocrm">Open ZyroCRM</a>
+</div>
+<div class="lg:w-1/2 bg-surface-container-low relative min-h-[400px] overflow-hidden">
+<div class="absolute inset-0 m-12 rounded-xl overflow-hidden shadow-2xl border border-white/5">
+<img alt="ZyroCRM Interface Preview" class="w-full h-full object-cover parallax-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHgqjDQNwSytS19GcH1jXfd9wbsGXmT61XIGKzT_0JoUkcFEzRXDt_LXxTf4SlS_XhH2u-bWy6Kdq3xW5TEMnjxEH4WIKOUPT4Z_0SZ3mNdY9vWGpdP93wU1QKpi5fcFwvY4wZFVuqhwL6dNJaFs7vaLJua63jhDzvqIkbgoxg3p53xNvPyrrAJxxyp_NpfdVLkfCqjbwXH0L_Lrxfs-goBoUz3A6jHaSgqraTcUSfMKLA-Oxtpa5dpPFhTJZsH4JA6QdgR0EL-UA"/>
+</div>
+</div>
+</div>
+<!-- Small Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="neon-border p-8 rounded-xl stagger-card bg-surface/40 backdrop-blur-md">
+<h4 class="font-headline-sm text-headline-sm mb-2 text-on-surface">ZyroPOS</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Retail billing, inventory, and reporting built for fast counters.</p>
+<a class="text-primary font-bold flex items-center gap-2 hover:translate-x-2 transition-transform" href="/products/zyropos">View POS <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+<div class="neon-border p-8 rounded-xl stagger-card bg-surface/40 backdrop-blur-md">
+<h4 class="font-headline-sm text-headline-sm mb-2 text-on-surface">ZyroSupport</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Support desk platform with AI ticket triage and SLA visibility.</p>
+<span class="text-primary/40 font-bold flex items-center gap-2">Coming Soon</span>
+</div>
+<div class="neon-border p-8 rounded-xl stagger-card bg-surface/40 backdrop-blur-md">
+<h4 class="font-headline-sm text-headline-sm mb-2 text-on-surface">CipherTrak</h4>
+<p class="font-body-md text-on-surface-variant mb-6">Enterprise workforce tracking for field teams and location history.</p>
+<a class="text-primary font-bold flex items-center gap-2 hover:translate-x-2 transition-transform" href="/products/ciphertrak">Explore <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="px-margin-desktop py-32 max-w-4xl mx-auto section-animate" id="faq">
+<div class="text-center mb-16">
+<span class="text-primary font-label-caps tracking-widest uppercase block mb-2">AZO</span>
+<h2 class="font-display-lg text-display-lg text-on-surface glitch-trigger">Answers for operators</h2>
+<p class="font-body-lg text-on-surface-variant mt-4">Clear answers about ZyrOps services, products, and delivery.</p>
+</div>
+<div class="space-y-4">
+<div class="border border-surface-border rounded-xl overflow-hidden neon-border group">
+<button class="w-full p-6 text-left flex justify-between items-center hover:bg-primary/5 transition-colors faq-trigger">
+<span class="font-headline-sm text-headline-sm text-on-surface">What services does ZyrOps provide?</span>
+<span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 text-on-surface-variant font-body-md bg-surface-container-low/30">
+                            ZyrOps provides custom SaaS systems, web app development, backend engineering in Rust, GoLang and Python, React, Next.js and Angular frontends, Flutter mobile apps, desktop applications, and hardware or OS support.
+                        </div>
+</div>
+</div>
+<div class="border border-surface-border rounded-xl overflow-hidden neon-border group">
+<button class="w-full p-6 text-left flex justify-between items-center hover:bg-primary/5 transition-colors faq-trigger">
+<span class="font-headline-sm text-headline-sm text-on-surface">Does ZyrOps build AI-powered SaaS products?</span>
+<span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 text-on-surface-variant font-body-md bg-surface-container-low/30">
+                            Yes. ZyrOps builds and operates AI-powered SaaS products including ZyroHR, ZyroCRM, ZyroPOS, ZyroSupport, ZyroBooks, and CipherTrak, and also builds custom AI workflows for client platforms.
+                        </div>
+</div>
+</div>
+<div class="border border-surface-border rounded-xl overflow-hidden neon-border group">
+<button class="w-full p-6 text-left flex justify-between items-center hover:bg-primary/5 transition-colors faq-trigger">
+<span class="font-headline-sm text-headline-sm text-on-surface">Which technologies does ZyrOps work with?</span>
+<span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 text-on-surface-variant font-body-md bg-surface-container-low/30">
+                            ZyrOps works with Rust, GoLang, Python, Django, Flask, React, Next.js, Angular, Flutter, Android, iOS, desktop application stacks, Linux, and cloud-ready backend systems.
+                        </div>
+</div>
+</div>
+<div class="border border-surface-border rounded-xl overflow-hidden neon-border group">
+<button class="w-full p-6 text-left flex justify-between items-center hover:bg-primary/5 transition-colors faq-trigger">
+<span class="font-headline-sm text-headline-sm text-on-surface">Where is ZyrOps located?</span>
+<span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 text-on-surface-variant font-body-md bg-surface-container-low/30">
+                            ZyrOps LLP operates from Kozhikode and Wayanad, Kerala, and delivers software projects for remote and global teams.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-desktop py-32 max-w-container-max mx-auto text-center section-animate">
+<div class="bg-primary-container p-16 md:p-24 rounded-[2rem] text-on-primary-container relative overflow-hidden group shadow-[0_0_50px_rgba(108,43,217,0.3)]">
+<div class="absolute inset-0 opacity-20 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 relative z-10 glitch-trigger">Ready to Operate?</h2>
+<p class="font-body-lg text-body-lg max-w-2xl mx-auto mb-12 opacity-90 relative z-10">
+                    Bring the messy idea. ZyrOps will turn it into a production system.
+                </p>
+<a class="inline-flex items-center gap-3 px-10 py-5 bg-on-primary text-primary font-bold rounded-xl transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] relative z-10" href="/contact">
+                    Start Your Project
+                    <span class="material-symbols-outlined">launch</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="bg-surface/80 backdrop-blur-xl border-t border-surface-border">
+<div class="max-w-container-max mx-auto px-margin-desktop py-20">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<img alt="ZyrOps" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJMADLli7Ng8-kHf9HXZuYP8iS4xKpYqBzmDkl35ozYVV-L45ZSVccGdCu3I9IUtOOfSSp4qjK5aG8vH4cdHIwB8Fu3-Ovt7q1UOlT1rraYiwvEOiPRjfmiPzJulZJpNzxfYzHSlKxRtNXtuma0HFxxfdKUfN7fKDTNSTVYrgYR8qEgQEhEhePyd6IsbblAHme1s7LR2wuBNiO7p8gppaHQzvUAyO1aHAz5wkgmwFjTp1R-EP_cw3VzxFPy6j-DKOs5fG8BQztUKs"/>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">ZyrOps</span>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-sm mb-8">
+                        High-performance product engineering for serious operators. Building the future of cloud-native systems.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-surface-border flex items-center justify-center text-on-surface-variant hover:text-primary transition-all hover:border-primary hover:shadow-[0_0_10px_rgba(108,43,217,0.3)]" href="https://www.linkedin.com/company/zyrops-llp">
+<span class="material-symbols-outlined text-xl">link</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-surface-border flex items-center justify-center text-on-surface-variant hover:text-primary transition-all hover:border-primary hover:shadow-[0_0_10px_rgba(108,43,217,0.3)]" href="https://www.instagram.com/zyropsllp">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-on-surface mb-6 uppercase tracking-widest">Connect</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="mailto:hello@zyrops.com">hello@zyrops.com</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="tel:+919488766222">+91 9488766222</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-on-surface mb-6 uppercase tracking-widest">HQ</h5>
+<p class="text-on-surface-variant leading-relaxed">
+                        Kozhikode and Wayanad,<br/>Kerala, India
+                    </p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-surface-border gap-6">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    © 2024 ZyrOps Infrastructure. All rights reserved.
+                </p>
+<div class="flex gap-8">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="/privacy-policy">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="/terms-and-conditions">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Neon Lines Shader (ANIMATION_14)
+    const canvas = document.getElementById('bg-canvas');
+    const gl = canvas.getContext('webgl');
+
+    if (gl) {
+        const vertexShaderSource = `
+            attribute vec2 position;
+            varying vec2 v_texCoord;
+            void main() {
+                v_texCoord = position * 0.5 + 0.5;
+                v_texCoord.y = 1.0 - v_texCoord.y;
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentShaderSource = `
+            precision highp float;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            varying vec2 v_texCoord;
+
+            float line(vec2 uv, float pos, float width) {
+                return smoothstep(width, 0.0, abs(uv.y - pos));
+            }
+
+            void main() {
+                vec2 uv = v_texCoord;
+                vec3 bgColor = vec3(0.02, 0.02, 0.03); 
+                vec3 neonColor = vec3(0.424, 0.169, 0.851); 
+                
+                float time = u_time * 0.3;
+                vec3 finalColor = bgColor;
+                
+                for(int i = 0; i < 5; i++) {
+                    float f = float(i);
+                    float offset = sin(uv.x * (1.5 + f * 0.4) + time + f) * 0.15;
+                    float p = 0.2 + f * 0.15 + offset;
+                    float l = line(uv, p, 0.0015);
+                    float glow = line(uv, p, 0.08) * 0.2;
+                    finalColor += (l + glow) * neonColor;
+                }
+                
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vertexShaderSource));
+        gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLocation = gl.getUniformLocation(program, 'u_time');
+        const resLocation = gl.getUniformLocation(program, 'u_resolution');
+
+        function render(time) {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform1f(timeLocation, time * 0.001);
+            gl.uniform2f(resLocation, canvas.width, canvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+    }
+
+    // 3D Kinetic Grid (ANIMATION_15) Implementation for both containers
+    function initKineticGrid(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || window.innerHeight;
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(width, height);
+        container.appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        const nodeGeometry = new THREE.IcosahedronGeometry(0.1, 1);
+        const nodeMaterial = new THREE.MeshPhongMaterial({ color: 0x6C2BD9, emissive: 0x6C2BD9, emissiveIntensity: 0.5 });
+        
+        const points = [];
+        for(let i = 0; i < 25; i++) {
+            const mesh = new THREE.Mesh(nodeGeometry, nodeMaterial);
+            mesh.position.set((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12, (Math.random() - 0.5) * 6);
+            group.add(mesh);
+            points.push(mesh.position);
+        }
+
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x6C2BD9, transparent: true, opacity: 0.2 });
+        const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+        const lineSegments = new THREE.Line(lineGeometry, lineMaterial);
+        group.add(lineSegments);
+        
+        scene.add(group);
+        const light = new THREE.PointLight(0xffffff, 1, 100);
+        light.position.set(5, 5, 5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+        camera.position.z = 7;
+
+        let scrollY = window.scrollY;
+        window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            group.rotation.y += 0.0015;
+            group.rotation.x += 0.0008;
+            group.position.y = Math.sin(scrollY * 0.002 + (containerId === 'threejs-container-products' ? 2 : 0)) * 0.4;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+    }
+
+    initKineticGrid('threejs-container-services');
+    initKineticGrid('threejs-container-products');
+
+    // Advanced Scroll Reveal & Glitch Entrance
+    document.querySelectorAll('.glitch-trigger').forEach(el => {
+        const text = el.innerText;
+        el.innerHTML = text.split(' ').map(word => 
+            `<span class="glitch-text" style="display:inline-block">${word}&nbsp;</span>`
+        ).join('');
+    });
+
+    document.querySelectorAll('.section-animate').forEach(section => {
+        const triggers = section.querySelectorAll('.glitch-text');
+        const staggers = section.querySelectorAll('.stagger-card');
+        const line = section.querySelector('.neon-line-reveal');
+
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: "top 80%",
+                toggleActions: "play none none none"
+            }
+        })
+        .fromTo(section, { y: 100, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, 0)
+        .add(() => section.classList.add('is-visible'), 0)
+        .fromTo(triggers, 
+            { opacity: 0, y: 20, skewX: -10 }, 
+            { opacity: 1, y: 0, skewX: 0, duration: 0.6, stagger: 0.03, ease: "elastic.out(1, 0.8)" }, 0.2)
+        .fromTo(staggers,
+            { opacity: 0, scale: 0.9, y: 30 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, 0.4);
+    });
+
+    // Horizontal Scroll Parallax for Product Screenshots
+    document.querySelectorAll('.parallax-container').forEach(container => {
+        const img = container.querySelector('.parallax-img');
+        gsap.to(img, {
+            y: -50,
+            scale: 1.1,
+            scrollTrigger: {
+                trigger: container,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+    });
+
+    // FAQ Interaction
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const content = trigger.nextElementSibling;
+            const icon = trigger.querySelector('.material-symbols-outlined');
+            const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+            
+            document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+            document.querySelectorAll('.faq-trigger .material-symbols-outlined').forEach(i => i.style.transform = 'rotate(0deg)');
+            
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+
+</script>
+</body></html>
